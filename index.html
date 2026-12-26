@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoseGuard | Medicine Awareness &amp; Expiry Manager</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <section id="login-page" class="login-page">
+    <div class="login-topbar">
+      <div class="login-brand">
+        <span class="brand-badge">💊</span>
+        <div>
+          <strong>DOSEGUARD</strong>
+          <small>Medicine Care Workspace</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-center">
+      <div class="login-box">
+        <h1 id="auth-title">Log in</h1>
+
+        <button type="button" class="google-btn" onclick="googleLogin()">
+          <span class="google-g">G</span>
+          <span>Sign in with Google</span>
+        </button>
+
+        <div class="divider"><span>or</span></div>
+
+        <form id="auth-form">
+          <div class="form-group" id="name-group" style="display: none;">
+            <label for="auth-name">Full Name</label>
+            <input type="text" id="auth-name" placeholder="Prince Gupta" />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-email">Email</label>
+            <input type="email" id="auth-email" placeholder="prince@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <div class="password-box">
+              <input type="password" id="auth-password" placeholder="Enter your password" minlength="4" required />
+              <button type="button" class="eye-btn" onclick="togglePassword()">👁</button>
+            </div>
+          </div>
+
+          <p class="forgot-row">
+            <button type="button" class="text-link" onclick="showLoginHint()">Forgot your password?</button>
+          </p>
+
+          <p id="auth-msg" class="auth-msg" style="display: none;"></p>
+
+          <button type="submit" id="auth-submit-btn" class="dark-btn">Log in</button>
+        </form>
+
+        <p class="switch-row">
+          <span id="switch-text">Don't have an account?</span>
+          <button type="button" id="switch-btn" class="text-link" onclick="toggleAuthMode()">Sign up</button>
+        </p>
+
+        <p class="demo-row">
+          <button type="button" class="text-link" onclick="demoLogin()">Continue with Demo Account</button>
+        </p>
+      </div>
+    </div>
+
+    <div id="privacy-bar" class="privacy-bar">
+      <p>DoseGuard saves your medicine cabinet locally in your browser so your expiry reminders stay private.</p>
+      <div class="privacy-btns">
+        <button type="button" class="pill-dark" onclick="hidePrivacyBar()">Allow &amp; continue</button>
+        <button type="button" class="pill-outline" onclick="hidePrivacyBar()">Dismiss</button>
+      </div>
+    </div>
+  </section>
+  <div id="app-page" class="app-container" style="display: none;">
+    <aside class="sidebar">
+      <div class="logo">
+        <span>💊</span>
+        <span>DoseGuard</span>
+      </div>
+
+      <p class="menu-label">MENU</p>
+
+      <nav class="navigation">
+        <button class="nav-link active" data-view="dashboard">🏠 Dashboard</button>
+        <button class="nav-link" data-view="medicines">💊 My Medicines</button>
+        <button class="nav-link" data-view="alerts">🔔 Expiry Alerts</button>
+        <button class="nav-link" data-view="storage">📦 Storage Guide</button>
+        <button class="nav-link" data-view="disposal">♻️ Safe Disposal</button>
+        <button class="nav-link" data-view="quiz">⭐ Safety Quiz</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div>🛡️</div>
+          <h3>Check Expiry First!</h3>
+          <p>Proper storage keeps medicines safe and effective.</p>
+        </div>
+        <p class="sidebar-footer">DoseGuard • Project #12</p>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="breadcrumb">DoseGuard / <span id="current-page">Dashboard</span></p>
+          <h2 id="page-heading">Dashboard</h2>
+        </div>
+
+        <div class="profile">
+          <div class="profile-avatar" id="user-initials">PG</div>
+          <div>
+            <strong id="user-display-name">Prince Gupta</strong>
+            <p>Active Cabinet</p>
+          </div>
+          <button type="button" class="logout-btn" onclick="logoutUser()">Log out</button>
+        </div>
+      </header>
+      <section class="view active" id="dashboard">
+        <div class="welcome-banner">
+          <div>
+            <p class="welcome-small">MEDICINE AWARENESS &amp; EXPIRY SYSTEM</p>
+            <h1 id="welcome-greeting">Good morning, Prince!</h1>
+            <p>Track printed expiry dates, opened liquids, and safe home storage in one place.</p>
+          </div>
+          <div class="banner-emoji">🩺</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">💊</div>
+            <p>Total Medicines</p>
+            <h2 id="total-meds">0</h2>
+            <span>Saved in cabinet</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Safe to Use</p>
+            <h2 id="safe-meds">0</h2>
+            <span>More than 30 days left</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange">⏰</div>
+            <p>Expiring Soon</p>
+            <h2 id="soon-meds">0</h2>
+            <span>Within next 30 days</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon red">⚠</div>
+            <p>Expired / Unsafe</p>
+            <h2 id="expired-meds">0</h2>
+            <span>Do not consume</span>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Needs Your Attention</h3>
+                <p>Expired or expiring within 30 days</p>
+              </div>
+              <span class="date-label" id="today-date"></span>
+            </div>
+
+            <div id="dashboard-alerts" class="simple-list"></div>
+
+            <button class="text-button" data-go="alerts">View all alerts &rarr;</button>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Quick Cabinet View</h3>
+                <p>Your recent medicines</p>
+              </div>
+              <button class="add-circle-btn" data-go="medicines">+</button>
+            </div>
+
+            <div id="dashboard-meds" class="simple-list"></div>
+
+            <button class="text-button" data-go="medicines">Manage all medicines &rarr;</button>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="medicines">
+        <div class="section-header">
+          <div>
+            <h3>My Medicine Cabinet</h3>
+            <p>Add medicines to track expiry dates, opened dates, and storage spots.</p>
+          </div>
+          <button type="button" class="primary-btn" id="open-med-form-btn">+ Add Medicine</button>
+        </div>
+        <div class="content-card form-card" id="med-form-card">
+          <div class="card-heading">
+            <h3 id="form-title">Add a New Medicine</h3>
+            <button type="button" class="close-btn" onclick="closeMedForm()">&times;</button>
+          </div>
+
+          <form id="med-form" class="form-grid">
+            <div class="form-group">
+              <label for="med-name">Medicine Name *</label>
+              <input type="text" id="med-name" placeholder="e.g. Paracetamol 500mg" required />
+            </div>
+
+            <div class="form-group">
+              <label for="med-category">Category</label>
+              <select id="med-category">
+                <option value="Pain & Fever">Pain &amp; Fever</option>
+                <option value="Antibiotic">Antibiotic</option>
+                <option value="Allergy & Cold">Allergy &amp; Cold</option>
+                <option value="Eye Drops">Eye Drops</option>
+                <option value="First Aid">First Aid</option>
+                <option value="Digestive">Digestive</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="med-form-type">Type</label>
+              <select id="med-form-type">
+                <option value="Tablet">Tablet / Capsule</option>
+                <option value="Syrup">Syrup (30d after open)</option>
+                <option value="Drops">Eye Drops (28d after open)</option>
+                <option value="Ointment">Ointment / Cream</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="med-expiry">Printed Expiry Date *</label>
+              <input type="date" id="med-expiry" required />
+            </div>
+
+            <div class="form-group">
+              <label for="med-opened">Opened Date (optional)</label>
+              <input type="date" id="med-opened" />
+            </div>
+
+            <div class="form-group">
+              <label for="med-location">Storage Location *</label>
+              <input type="text" id="med-location" placeholder="e.g. Bedroom Cool Drawer" required />
+            </div>
+
+            <div class="form-group">
+              <label for="med-qty">Quantity</label>
+              <input type="text" id="med-qty" placeholder="e.g. 10 tablets" value="10 tablets" />
+            </div>
+
+            <div class="form-group">
+              <label for="med-notes">Notes</label>
+              <input type="text" id="med-notes" placeholder="e.g. Take after food" />
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="secondary-btn" onclick="closeMedForm()">Cancel</button>
+              <button type="submit" class="primary-btn" id="save-med-btn">Save Medicine</button>
+            </div>
+          </form>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="search-input" placeholder="Search medicine or storage spot..." />
+          <select id="status-filter">
+            <option value="all">All Statuses</option>
+            <option value="expired">Expired / Unsafe</option>
+            <option value="soon">Expiring Soon</option>
+            <option value="safe">Safe</option>
+          </select>
+          <button type="button" class="secondary-btn" onclick="resetDemoMedicines()">Reset Sample</button>
+        </div>
+        <div id="med-grid" class="card-grid"></div>
+      </section>
+      <section class="view" id="alerts">
+        <div class="section-header">
+          <div>
+            <h3>Expiry Alerts &amp; Disposal Log</h3>
+            <p>Review medicines that are expired or expiring within 30 days.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="content-card">
+            <h3>Urgent Expiry Queue</h3>
+            <div id="alerts-list" class="simple-list"></div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <h3>Disposed History</h3>
+              <button type="button" class="text-button" onclick="clearDisposalLog()">Clear</button>
+            </div>
+            <div id="disposal-log" class="simple-list"></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="storage">
+        <div class="section-header">
+          <div>
+            <h3>Proper Medicine Storage Guide</h3>
+            <p>Heat, moisture, and sunlight can spoil medicines months before their printed expiry date.</p>
+          </div>
+        </div>
+
+        <div class="content-card" style="margin-bottom: 20px;">
+          <h3>Check Your Home Storage Spot</h3>
+          <p class="small-muted">Click any place below to check if it is safe:</p>
+          <div class="spot-btns">
+            <button type="button" class="secondary-btn" onclick="checkSpot('bedroom')">Bedroom Drawer</button>
+            <button type="button" class="secondary-btn" onclick="checkSpot('bathroom')">Bathroom Cabinet</button>
+            <button type="button" class="secondary-btn" onclick="checkSpot('stove')">Near Kitchen Stove</button>
+            <button type="button" class="secondary-btn" onclick="checkSpot('fridge')">Refrigerator (2-8°C)</button>
+          </div>
+          <p id="spot-result" class="spot-result">Click a storage spot above to see its safety rating.</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="content-card">
+            <h4>1. Avoid Bathrooms</h4>
+            <p class="small-muted">Hot shower steam creates humidity that breaks down tablets early.</p>
+          </div>
+          <div class="content-card">
+            <h4>2. Cool &amp; Dry Place</h4>
+            <p class="small-muted">Keep medicines at 15–25°C away from direct sunlight and stoves.</p>
+          </div>
+          <div class="content-card">
+            <h4>3. Keep Original Strips</h4>
+            <p class="small-muted">Blister packs block moisture and keep the expiry date visible.</p>
+          </div>
+          <div class="content-card">
+            <h4>4. Opened Eye Drops = 28 Days</h4>
+            <p class="small-muted">Once opened, eye drops expire in 28 days even if the box date is next year.</p>
+          </div>
+          <div class="content-card">
+            <h4>5. Refrigerate Only If Told</h4>
+            <p class="small-muted">Only cold-chain items (insulin, certain syrups) go in the fridge—never freeze.</p>
+          </div>
+          <div class="content-card">
+            <h4>6. Inspect Before Taking</h4>
+            <p class="small-muted">Discard discolored, crumbly, sticky, or bad-smelling medicines immediately.</p>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="disposal">
+        <div class="section-header">
+          <div>
+            <h3>Safe Medicine Disposal Protocol</h3>
+            <p>Protect children, pets, and local water from expired drugs.</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <ol class="disposal-steps">
+            <li><strong>Never consume expired medicine:</strong> Expired antibiotics or altered tablets can be unsafe or ineffective.</li>
+            <li><strong>Use pharmacy take-back programs:</strong> Drop unused prescription medicines at a pharmacy collection bin if available.</li>
+            <li><strong>Household trash method:</strong> Mix whole pills or liquids with coffee grounds or soil inside a sealed bag before throwing away.</li>
+            <li><strong>Remove personal labels:</strong> Scratch out your name and prescription details on empty bottles.</li>
+            <li><strong>Do not flush medicines:</strong> Flushing antibiotics contaminates lakes and drinking water.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="view" id="quiz">
+        <div class="section-header">
+          <div>
+            <h3>Medicine Safety Quiz</h3>
+            <p>Test your knowledge with 5 quick questions.</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="quiz-q">
+            <p><strong>1. Where is the worst place to store daily tablets?</strong></p>
+            <label><input type="radio" name="q1" value="a" /> Cool bedroom drawer</label>
+            <label><input type="radio" name="q1" value="b" /> Bathroom cabinet near shower</label>
+            <label><input type="radio" name="q1" value="c" /> Dry hallway closet</label>
+          </div>
+
+          <div class="quiz-q">
+            <p><strong>2. Eye drops with 1 year left on the box were opened 40 days ago. Are they safe?</strong></p>
+            <label><input type="radio" name="q2" value="a" /> Yes, box date is valid</label>
+            <label><input type="radio" name="q2" value="b" /> No, opened eye drops expire after 28 days</label>
+            <label><input type="radio" name="q2" value="c" /> Yes, if kept in freezer</label>
+          </div>
+
+          <div class="quiz-q">
+            <p><strong>3. What should you do if a tablet looks discolored or smells sour?</strong></p>
+            <label><input type="radio" name="q3" value="a" /> Take it anyway</label>
+            <label><input type="radio" name="q3" value="b" /> Wash with water</label>
+            <label><input type="radio" name="q3" value="c" /> Do not use it; dispose safely</label>
+          </div>
+
+          <div class="quiz-q">
+            <p><strong>4. Why keep tablets in their original blister strips?</strong></p>
+            <label><input type="radio" name="q4" value="a" /> Protects from moisture and keeps expiry date visible</label>
+            <label><input type="radio" name="q4" value="b" /> Only for neatness</label>
+            <label><input type="radio" name="q4" value="c" /> Makes pills work faster</label>
+          </div>
+
+          <div class="quiz-q">
+            <p><strong>5. Safest household trash disposal method?</strong></p>
+            <label><input type="radio" name="q5" value="a" /> Flush pills down toilet</label>
+            <label><input type="radio" name="q5" value="b" /> Mix with coffee grounds or soil in a sealed bag</label>
+            <label><input type="radio" name="q5" value="c" /> Throw loose pills in open bin</label>
+          </div>
+
+          <div class="quiz-btns">
+            <button type="button" class="primary-btn" onclick="checkQuiz()">Check Score</button>
+            <button type="button" class="secondary-btn" onclick="resetQuiz()">Reset</button>
+          </div>
+          <p id="quiz-result" class="quiz-result"></p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
